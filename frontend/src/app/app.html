@@ -1,0 +1,73 @@
+@if (auth.isAuthenticated()) {
+  <header class="topbar">
+    <a class="brand" routerLink="/dashboard" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 42 42" role="img">
+          <circle cx="21" cy="21" r="20" fill="#073b72" />
+          <path d="M25 5 13 22h8l-4 15 13-20h-8l3-12Z" fill="#f3a712" />
+          <circle cx="21" cy="21" r="18" fill="none" stroke="#fff" stroke-width="1.5" />
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>УЧЕБНЫЙ ПОРТАЛ</strong>
+        <small>Электромонтаж и контроль</small>
+      </span>
+    </a>
+    <nav class="top-links" aria-label="Основная навигация">
+      <a routerLink="/dashboard" routerLinkActive="active">Главная</a>
+      <a routerLink="/cabinets" routerLinkActive="active">Шкафы</a>
+      <a routerLink="/cables" routerLinkActive="active">Кабели</a>
+      <a routerLink="/inspections" routerLinkActive="active">Проверки</a>
+      <a routerLink="/reports" routerLinkActive="active">Отчёты</a>
+    </nav>
+    <div class="top-user">
+      <span class="user-avatar">{{ auth.userInitials() }}</span>
+      <span class="user-name">{{ auth.userName() }}</span>
+      <button class="icon-button" type="button" aria-label="Выйти" title="Выйти" (click)="logout()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 17l5-5-5-5M15 12H3m9-7h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">РАБОЧИЙ СТОЛ</div>
+      <a routerLink="/dashboard" routerLinkActive="selected">
+        <span class="nav-icon">⌂</span> Обзор
+      </a>
+      <div class="sidebar-label section-label">ОБЪЕКТЫ</div>
+      <a routerLink="/cabinets" routerLinkActive="selected">
+        <span class="nav-icon">▤</span> Шкафы управления
+      </a>
+      <a routerLink="/cables" routerLinkActive="selected">
+        <span class="nav-icon">⌁</span> Кабельные линии
+      </a>
+      <a routerLink="/inspections" routerLinkActive="selected">
+        <span class="nav-icon">◉</span> Осмотры
+      </a>
+      <div class="sidebar-label section-label">АНАЛИТИКА</div>
+      <a routerLink="/reports" routerLinkActive="selected">
+        <span class="nav-icon">▥</span> Отчёты и сводки
+      </a>
+      <div class="sidebar-note">
+        <span class="note-icon">i</span>
+        <p>Учебная версия<br />данные хранятся в памяти API</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Учебный портал · Лабораторная работа № 3</span>
+    <span>Клиент для Web API по учёту шкафов АСУ ТП</span>
+  </footer>
+} @else {
+  <main class="login-layout">
+    <router-outlet />
+  </main>
+}

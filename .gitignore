@@ -1,0 +1,16 @@
+# .NET build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Angular build output and local dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/coverage/
+
+# Operating system files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:5087
+
+### Получить все шкафы
+GET {{baseUrl}}/api/cabinets
+
+### Создать шкаф
+POST {{baseUrl}}/api/cabinets
+Content-Type: application/json
+
+{
+  "name": "ШУ-103",
+  "installationSite": "Цех В",
+  "projectNumber": "АСУТП-103",
+  "responsibleEngineer": "Сидоров С.С.",
+  "status": 1
+}
+
+### Получить кабели шкафа 1
+GET {{baseUrl}}/api/cables?cabinetId=1
+
+### Сводка по шкафам
+GET {{baseUrl}}/api/reports/cabinet-summary
+
+### Кабели с дефектами подключения
+GET {{baseUrl}}/api/reports/defective-cables
+
+### Рейтинг проверок
+GET {{baseUrl}}/api/reports/inspection-ranking
+
+### Шкафы не готовые к приемке
+GET {{baseUrl}}/api/reports/unready-cabinets
+
+### Группировка кабелей по типу
+GET {{baseUrl}}/api/reports/cables-by-type

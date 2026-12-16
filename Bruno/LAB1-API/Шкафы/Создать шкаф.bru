@@ -1,0 +1,26 @@
+meta {
+  name: Создать учебный шкаф
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:5087/api/cabinets
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "name": "ШУ-Учебный-01",
+    "installationSite": "Учебный стенд",
+    "projectNumber": "ЛР1-УЧЕБНЫЙ-01",
+    "responsibleEngineer": "Учебный инженер",
+    "status": 1
+  }
+}
